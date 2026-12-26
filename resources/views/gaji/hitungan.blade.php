@@ -1,0 +1,11 @@
+<x-hal :judul="$p->client->name" :sub="$p->isPaid() ? 'Dibayar '.tglp($p->paid_date).' dan terkunci' : ($perlu->count() ? $perlu->count().' orang perlu diperiksa sebelum gaji ditransfer' : 'Semua sudah diperiksa')" aktif="Hitung Gaji" :jejak="['Penggajian', 'Hitung Gaji' => route('gaji'), $p->client->name]">
+<x-slot:aksi><a class="btn" href="?unduh=excel">Unduh Excel</a>@if (! $p->isPaid())<a class="btn" href="{{ route('gaji.data', $p) }}">Data yang dipakai</a><form method="post" action="{{ route('gaji.hitung', $p) }}">@csrf<button class="btn">Hitung ulang</button></form>
+@if ($perlu->count() || $items->contains(fn ($i) => collect($i->flags)->contains('blok', true)))<span class="btn mati" title="Selesaikan yang perlu diperiksa dulu">Lanjut ke Transfer Bank</span>@else<form method="post" action="{{ route('gaji.lanjut', $p) }}">@csrf<button class="btn utama">Lanjut ke Transfer Bank</button></form>@endif @endif</x-slot:aksi>
+<x-langkah :p="$p" :k="2" />
+<x-tab :isi="['Hitungan' => route('gaji.hitungan', $p), 'Dibanding bulan lalu' => route('gaji.banding', $p)]" aktif="Hitungan" />
+@php $blok = $items->filter(fn ($i) => filled($i->note) && collect($i->flags)->contains('blok', true)); $daftar = $perlu->concat($blok)->unique('id'); @endphp
+@if ($daftar->count() && ! $p->isPaid())<div class="kartu" style="padding:0;margin-bottom:18px;max-height:290px;overflow:auto">@foreach ($daftar as $i)@php $b = collect($i->flags)->contains('blok', true); @endphp<div class="masalah"><span><x-lencana :j="$b ? 'bad' : 'warn'">{{ $b ? 'Perbaiki' : 'Perlu alasan' }}</x-lencana></span><b>{{ $i->employee->name }}</b><span class="mute">{{ collect($i->flags)->pluck('t')->join('. ') }}</span><button class="btn k" data-muat="{{ route('gaji.rincian', $i) }}">Periksa</button></div>@endforeach</div>
+@elseif (! $p->isPaid())<div class="pesan ok">Hitungan selesai diperiksa.@if ($beralasan) {{ $beralasan }} catatan ikut tersimpan.@endif</div>@endif
+<div class="saring"><label class="isian besar">Cari di daftar ini<input data-cari="#hit tbody tr" placeholder="Ketik nama atau lokasi"></label></div>
+<div id="hit"><x-tabel :t="$t" rapat /></div>@if ($items->contains(fn ($i) => $i->pph21 < 0))<p class="mute kecil" style="margin-top:10px">PPh 21 yang minus berarti kelebihan pajak selama setahun dikembalikan ke karyawan.</p>@endif
+</x-hal>

@@ -1,0 +1,5 @@
+<x-isian label="Bank" name="bank" :opsi="array_combine($b = App\Models\Employee::BANKS, $b)" pilih="Pilih" :value="$e?->bank" /><x-isian label="Nomor rekening" name="account_number" :value="$e?->account_number" inputmode="numeric" />
+<x-isian label="Atas nama" name="account_name" :value="$e?->account_name" kelas="lp" help="Kosongkan kalau sama dengan nama karyawan" />
+<x-isian label="BPJS Ketenagakerjaan" name="tk_active" :opsi="['1' => 'Ikut', '0' => 'Tidak ikut']" :value="(int) ($e?->tk_active ?? true)" /><x-isian label="Nomornya" name="bpjs_tk" :value="$e?->bpjs_tk" />
+<x-isian label="BPJS Kesehatan" name="kes_active" :opsi="['1' => 'Ikut', '0' => 'Tidak ikut']" :value="(int) ($e?->kes_active ?? true)" /><x-isian label="Nomornya" name="bpjs_kes" :value="$e?->bpjs_kes" />
+<x-isian label="Status PTKP" name="ptkp" :opsi="array_combine($p = App\Http\Controllers\KaryawanController::PTKP, $p)" :value="$e?->ptkp ?? 'TK/0'" /><x-isian label="NPWP (boleh kosong)" name="npwp" :value="$e?->npwp" />

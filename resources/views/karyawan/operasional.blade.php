@@ -1,0 +1,5 @@
+<x-hal judul="Data Karyawan" :sub="rp($rows->total()).' orang. Gaji dan rekening hanya terlihat oleh HR dan keuangan.'" aktif="Data Karyawan" :jejak="['Master Data', 'Data Karyawan']">
+<x-slot:aksi><a class="btn utama" href="{{ route('usulan.create') }}">Ajukan perubahan</a></x-slot:aksi>
+<form class="saring"><x-isian label="Cari" name="cari" :value="$f['cari']" placeholder="Nama atau nomor karyawan" kelas="besar" /><x-isian label="Perusahaan" name="perusahaan" :value="$f['perusahaan']" placeholder="Ketik nama perusahaan" /><button class="btn">Cari</button></form>
+<div class="bungkus"><table class="t"><thead><tr><th>Nomor</th><th>Nama</th><th>Perusahaan</th><th>Lokasi</th><th>Jenis tenaga kerja</th><th>Tanggal masuk</th></tr></thead><tbody>@forelse ($rows as $e)<tr><td>{{ $e->number }}</td><td class="b">{{ $e->name }}</td><td>{{ $e->client->name }}</td><td>{{ $e->location->name }}</td><td>{{ $e->jobType->name }}</td><td>{{ tgl($e->join_date) }}</td></tr>@empty<tr><td class="kosong" colspan="6">Tidak ada karyawan yang cocok.</td></tr>@endforelse</tbody></table></div>{{ $rows->links() }}
+</x-hal>

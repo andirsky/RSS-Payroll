@@ -1,0 +1,12 @@
+<x-hal judul="Ajukan perubahan karyawan" sub="HR melengkapi NIK, rekening, dan gajinya." aktif="Data Karyawan" :jejak="['Master Data', 'Data Karyawan' => route('usulan'), 'Ajukan perubahan']">
+<div class="dua" style="grid-template-columns:1.4fr 1fr"><div class="kartu"><form method="post" action="{{ route('usulan.store') }}" data-penempatan id="ajukan">@csrf<b class="kecil">Jenis perubahan</b>
+<div class="centang" style="--k:3">@foreach (App\Models\Proposal::TYPES as $k => $t)<label><input type="radio" name="type" value="{{ $k }}" @checked(old('type', 'baru') === $k)>{{ $t }}</label>@endforeach</div>
+<div class="grid"><div class="lp" data-untuk="baru"><x-isian label="Nama lengkap sesuai KTP" name="name" /></div><div class="lp" data-untuk="keluar pindah"><x-isian label="Karyawan" name="orang" list="orang" placeholder="Ketik nama, lalu pilih" /></div>
+<div data-untuk="baru pindah"><x-isian label="Perusahaan" name="client_id" :opsi="collect($tempat)->map(fn ($c) => $c['nama'])" pilih="Pilih" /></div><div data-untuk="baru pindah"><x-isian label="Lokasi kerja (tujuan)" name="location_id" :opsi="[]" pilih="Pilih perusahaan dulu" :data-awal="old('location_id')" /></div>
+<div data-untuk="baru pindah"><x-isian label="Jenis tenaga kerja" name="job_type_id" :opsi="[]" pilih="Pilih lokasi dulu" :data-awal="old('job_type_id')" /></div><x-isian label="Tanggal berlaku" name="effective_date" type="date" :value="today()" required /><div data-untuk="baru"><x-isian label="Telepon" name="phone" /></div></div>
+<x-isian label="Keterangan (boleh kosong)" name="note" type="textarea" /><button class="btn utama">Kirim ke HR</button> <a class="btn" href="{{ route('usulan') }}">Batal</a></form>
+<datalist id="orang">@foreach ($orang as $o)<option value="{{ $o->number }} {{ $o->name }}">{{ $o->client->name }}</option>@endforeach</datalist></div>
+<div class="kartu" style="align-self:start"><h3>Setelah dikirim</h3><p class="mute">Orang baru muncul di absensi setelah datanya dilengkapi HR. Kalau ada yang kurang, pengajuan kembali ke beranda Anda dengan alasannya.</p></div></div>
+<script type="application/json" id="data-penempatan">{{ data_json($tempat) }}</script>
+<script>(()=>{const f=document.getElementById('ajukan'),u=()=>f.querySelectorAll('[data-untuk]').forEach(d=>{const y=d.dataset.untuk.split(' ').includes(f.elements.type.value);d.hidden=!y;d.querySelectorAll('input,select').forEach(i=>i.disabled=!y)});f.addEventListener('change',e=>e.target.name==='type'&&u());u()})()</script>
+</x-hal>

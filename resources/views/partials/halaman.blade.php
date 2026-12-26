@@ -1,0 +1,2 @@
+<div class="hlm"><span>Menampilkan {{ rp($paginator->firstItem()) }} sampai {{ rp($paginator->lastItem()) }} dari {{ rp($paginator->total()) }}</span>
+<div>@if ($paginator->onFirstPage())<span class="btn k mati">Sebelumnya</span>@else<a class="btn k" href="{{ $paginator->previousPageUrl() }}">Sebelumnya</a>@endif @if ($paginator->hasMorePages())<a class="btn k" href="{{ $paginator->nextPageUrl() }}">Berikutnya</a>@else<span class="btn k mati">Berikutnya</span>@endif</div></div>

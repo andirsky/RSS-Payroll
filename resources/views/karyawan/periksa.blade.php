@@ -1,0 +1,6 @@
+@php $buruk = count($hasil) - $siap; @endphp
+<x-hal judul="Periksa isi file" :sub="$file.', '.count($hasil).' baris terbaca, untuk '.$klien->name" aktif="Data Karyawan" :jejak="['Master Data', 'Data Karyawan' => route('karyawan'), 'Impor dari Excel' => route('karyawan.impor'), 'Periksa']">
+<x-slot:aksi><a class="btn" href="{{ route('karyawan.impor') }}">Pilih file lain</a>@if ($siap)<form method="post" action="{{ route('karyawan.simpan-impor') }}">@csrf<button class="btn utama">Simpan {{ $siap }} karyawan</button></form>@endif</x-slot:aksi>
+<div class="pesan {{ $buruk ? 'warn' : 'ok' }}">{{ $siap }} baris siap disimpan.@if ($buruk) {{ $buruk }} baris bermasalah tidak akan ikut disimpan.@endif</div>
+<div class="bungkus"><table class="t"><thead><tr><th>Baris</th><th>Nama</th><th>NIK</th><th>Lokasi</th><th>Jenis tenaga kerja</th><th class="r">Gaji pokok</th><th>Hasil</th></tr></thead><tbody>@foreach ($hasil as $h)<tr><td>{{ $h['n'] }}</td><td class="b">{{ $h['data']['name'] ?: '–' }}</td><td>{{ $h['data']['nik'] }}</td><td>{{ $h['lokasi'] }}</td><td>{{ $h['jenis'] }}</td><td class="r">{{ rp($h['data']['basic']) }}</td><td>@if ($h['salah'])<span class="merah">{{ $h['salah'] }}</span>@else<x-lencana j="ok">Siap disimpan</x-lencana>@endif</td></tr>@endforeach</tbody></table></div>
+</x-hal>
