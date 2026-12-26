@@ -1,2 +1,2 @@
-<x-masuk judul="Buat sandi baru"><p class="mute">Minimal 8 huruf, berisi angka. Jangan pakai sandi sementara.</p>
-<form method="post" action="{{ route('sandi.simpan') }}">@csrf<x-isian label="Sandi baru" name="password" type="password" autocomplete="new-password" autofocus required /><x-isian label="Ulangi sandi baru" name="password_confirmation" type="password" autocomplete="new-password" required /><button class="btn utama lebar">Simpan dan masuk</button></form></x-masuk>
+<x-masuk judul="Buat sandi baru" sub="Minimal 8 huruf, berisi angka. Jangan pakai sandi sementara.">
+<form method="post" action="{{ route('sandi.simpan') }}">@csrf<x-isian label="Sandi baru" name="password" type="password" autocomplete="new-password" autofocus required /><x-isian label="Ulangi sandi baru" name="password_confirmation" type="password" autocomplete="new-password" required /><button class="btn utama lebar mt-2">Simpan dan masuk</button></form></x-masuk>

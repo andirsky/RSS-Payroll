@@ -3,6 +3,6 @@
 <x-tab :isi="['Perusahaan klien' => route('perusahaan'), 'Jenis tenaga kerja' => route('jenis'), 'Perusahaan kami' => route('kami')]" aktif="Jenis tenaga kerja" />
 <div class="bungkus"><table class="t"><thead><tr><th>Jenis tenaga kerja</th><th>Dipakai di</th><th class="r">Karyawan</th><th>Keadaan</th><th></th></tr></thead><tbody>
 @foreach ($jenis as $j)<tr><td class="b">{{ $j->name }}</td><td>{{ $klien[$j->id] ?? 0 }} perusahaan</td><td class="r">{{ rp($orang[$j->id] ?? 0, '–') }}</td><td><x-lencana :j="$j->is_active ? 'ok' : ''">{{ $j->is_active ? 'Aktif' : 'Tidak aktif' }}</x-lencana></td><td class="a">@if ($ubah)<button class="btn k" data-buka="jenis" data-isi='{{ data_json(['id' => $j->id, 'name' => $j->name, 'is_active' => (int) $j->is_active]) }}'>Ubah</button>@endif</td></tr>@endforeach
-</tbody></table></div><p class="mute kecil" style="margin-top:12px">Tarif gaji tiap jenis diatur di masing-masing perusahaan, karena bisa berbeda.</p>
+</tbody></table></div><p class="mute kecil mt-3">Tarif gaji tiap jenis diatur di masing-masing perusahaan, karena bisa berbeda.</p>
 @if ($ubah)<x-popup id="jenis" judul="Jenis tenaga kerja" sub="Langsung bisa dipilih di semua perusahaan." :aksi="route('jenis.store')" simpan="Simpan jenis"><input type="hidden" name="id" value="{{ old('id') }}"><x-isian label="Nama jenis" name="name" required /><x-isian label="Keadaan" name="is_active" :opsi="['1' => 'Aktif', '0' => 'Tidak aktif']" value="1" /></x-popup>@endif
 </x-hal>

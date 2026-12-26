@@ -7,6 +7,13 @@ use RuntimeException;
 
 abstract class TestCase extends BaseTestCase
 {
+    /** Tes tidak bergantung pada hasil npm run build. */
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->withoutVite();
+    }
+
     /** Tes mengosongkan seluruh database, jadi hanya boleh berjalan di database khusus tes. */
     public function createApplication()
     {

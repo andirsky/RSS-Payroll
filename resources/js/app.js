@@ -1,3 +1,59 @@
+import Alpine from "alpinejs";
+
+// Mode gelap dan menu samping. Kelas awalnya dipasang di <head> supaya halaman tidak berkedip saat dimuat.
+const akar = document.documentElement;
+const lebar = () => innerWidth >= 1280;
+
+Alpine.store("tema", {
+    gelap: akar.classList.contains("dark"),
+    ganti() {
+        this.gelap = !this.gelap;
+        localStorage.setItem("theme", this.gelap ? "dark" : "light");
+        akar.classList.toggle("dark", this.gelap);
+    },
+});
+
+Alpine.store("sidebar", {
+    terbuka: lebar() && localStorage.getItem("sidebarExpanded") !== "false",
+    ponsel: false,
+    disentuh: false,
+    init() {
+        addEventListener("resize", () => {
+            this.ponsel = false;
+            this.terbuka = lebar() && localStorage.getItem("sidebarExpanded") !== "false";
+            this.terapkan();
+        });
+    },
+    terapkan() {
+        akar.classList.toggle("sidebar-expanded", this.terbuka || this.ponsel || this.disentuh);
+    },
+    ganti() {
+        if (lebar()) {
+            this.terbuka = !this.terbuka;
+            this.disentuh = false;
+            localStorage.setItem("sidebarExpanded", this.terbuka);
+        } else {
+            this.ponsel = !this.ponsel;
+        }
+        this.terapkan();
+    },
+    tutup() {
+        this.ponsel = false;
+        this.terapkan();
+    },
+    sentuh(ya) {
+        this.disentuh = ya && lebar() && !this.terbuka;
+        this.terapkan();
+    },
+});
+
+window.Alpine = Alpine;
+Alpine.start();
+
+// Cetakan selalu memakai mode terang.
+addEventListener("beforeprint", () => akar.classList.remove("dark"));
+addEventListener("afterprint", () => akar.classList.toggle("dark", Alpine.store("tema").gelap));
+
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const angka = v => (v + '').replace(/\D/g, ''), rp = v => angka(v).replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+$)/g, '.');

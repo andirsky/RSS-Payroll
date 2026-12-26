@@ -1,0 +1,836 @@
+/* Tampilan aplikasi: tema TailAdmin (Tailwind CSS v4), lalu kelas komponen yang dipakai di halaman. */
+@import 'tailwindcss' source(none);
+@source '../views';
+@source '../js';
+
+/* Slip gaji selalu tampil seperti kertas, juga saat mode gelap. */
+@custom-variant dark (&:where(.dark *):not(:where(.slip, .slip *)));
+
+/* Cadangan bila Outfit tidak termuat, misalnya saat tidak ada internet. */
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-*: initial;
+  --font-outfit: Outfit, Inter, sans-serif;
+
+  --breakpoint-*: initial;
+  --breakpoint-2xsm: 375px;
+  --breakpoint-xsm: 425px;
+  --breakpoint-3xl: 2000px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --text-title-2xl: 72px;
+  --text-title-2xl--line-height: 90px;
+  --text-title-xl: 60px;
+  --text-title-xl--line-height: 72px;
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 30px;
+  --text-title-md: 36px;
+  --text-title-md--line-height: 44px;
+  --text-heading-one: 64px;
+  --text-heading-one--line-height: 80px;
+  --text-heading-two: 56px;
+  --text-heading-two--line-height: 72px;
+  --text-heading-three: 48px;
+  --text-heading-three--line-height: 60px;
+  --text-heading-four: 40px;
+  --text-heading-four--line-height: 48px;
+  --text-heading-five: 32px;
+  --text-heading-five--line-height: 40px;
+  --text-heading-six: 24px;
+  --text-heading-six--line-height: 32px;
+  --text-title-sm: 18px;
+  --text-title-sm--line-height: 28px;
+  --text-theme-xl: 20px;
+  --text-theme-xl--line-height: 30px;
+  --text-theme-sm: 14px;
+  --text-theme-sm--line-height: 20px;
+  --text-theme-xs: 12px;
+  --text-theme-xs--line-height: 18px;
+
+  --color-current: currentColor;
+  --color-transparent: transparent;
+  --color-white: #ffffff;
+  --color-black: #101828;
+
+  --color-brand-25: #f2f7ff;
+  --color-brand-50: #ecf3ff;
+  --color-brand-100: #dde9ff;
+  --color-brand-200: #c2d6ff;
+  --color-brand-300: #9cb9ff;
+  --color-brand-400: #7592ff;
+  --color-brand-500: #465fff;
+  --color-brand-600: #3641f5;
+  --color-brand-700: #2a31d8;
+  --color-brand-800: #252dae;
+  --color-brand-900: #262e89;
+  --color-brand-950: #161950;
+
+  --color-blue-light-25: #f5fbff;
+  --color-blue-light-50: #f0f9ff;
+  --color-blue-light-100: #e0f2fe;
+  --color-blue-light-200: #b9e6fe;
+  --color-blue-light-300: #7cd4fd;
+  --color-blue-light-400: #36bffa;
+  --color-blue-light-500: #0ba5ec;
+  --color-blue-light-600: #0086c9;
+  --color-blue-light-700: #026aa2;
+  --color-blue-light-800: #065986;
+  --color-blue-light-900: #0b4a6f;
+  --color-blue-light-950: #062c41;
+
+  --color-gray-25: #fcfcfd;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f2f4f7;
+  --color-gray-200: #e4e7ec;
+  --color-gray-300: #d0d5dd;
+  --color-gray-400: #98a2b3;
+  --color-gray-500: #667085;
+  --color-gray-600: #475467;
+  --color-gray-700: #344054;
+  --color-gray-800: #1d2939;
+  --color-gray-900: #101828;
+  --color-gray-950: #0c111d;
+  --color-gray-dark: #1a2231;
+
+  --color-orange-25: #fffaf5;
+  --color-orange-50: #fff6ed;
+  --color-orange-100: #ffead5;
+  --color-orange-200: #fddcab;
+  --color-orange-300: #feb273;
+  --color-orange-400: #fd853a;
+  --color-orange-500: #fb6514;
+  --color-orange-600: #ec4a0a;
+  --color-orange-700: #c4320a;
+  --color-orange-800: #9c2a10;
+  --color-orange-900: #7e2410;
+  --color-orange-950: #511c10;
+
+  --color-success-25: #f6fef9;
+  --color-success-50: #ecfdf3;
+  --color-success-100: #d1fadf;
+  --color-success-200: #a6f4c5;
+  --color-success-300: #6ce9a6;
+  --color-success-400: #32d583;
+  --color-success-500: #12b76a;
+  --color-success-600: #039855;
+  --color-success-700: #027a48;
+  --color-success-800: #05603a;
+  --color-success-900: #054f31;
+  --color-success-950: #053321;
+
+  --color-error-25: #fffbfa;
+  --color-error-50: #fef3f2;
+  --color-error-100: #fee4e2;
+  --color-error-200: #fecdca;
+  --color-error-300: #fda29b;
+  --color-error-400: #f97066;
+  --color-error-500: #f04438;
+  --color-error-600: #d92d20;
+  --color-error-700: #b42318;
+  --color-error-800: #912018;
+  --color-error-900: #7a271a;
+  --color-error-950: #55160c;
+
+  --color-warning-25: #fffcf5;
+  --color-warning-50: #fffaeb;
+  --color-warning-100: #fef0c7;
+  --color-warning-200: #fedf89;
+  --color-warning-300: #fec84b;
+  --color-warning-400: #fdb022;
+  --color-warning-500: #f79009;
+  --color-warning-600: #dc6803;
+  --color-warning-700: #b54708;
+  --color-warning-800: #93370d;
+  --color-warning-900: #7a2e0e;
+  --color-warning-950: #4e1d09;
+
+  /* Biru tua RSS, khusus dokumen: slip dan kop laporan. */
+  --color-rss: #1c428a;
+
+
+  --shadow-theme-md: 0px 4px 8px -2px rgba(16, 24, 40, 0.1), 0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+  --shadow-theme-lg: 0px 12px 16px -4px rgba(16, 24, 40, 0.08),
+    0px 4px 6px -2px rgba(16, 24, 40, 0.03);
+  --shadow-theme-sm: 0px 1px 3px 0px rgba(16, 24, 40, 0.1), 0px 1px 2px 0px rgba(16, 24, 40, 0.06);
+  --shadow-theme-xs: 0px 1px 2px 0px rgba(16, 24, 40, 0.05);
+  --shadow-theme-xl: 0px 20px 24px -4px rgba(16, 24, 40, 0.08),
+    0px 8px 8px -4px rgba(16, 24, 40, 0.03);
+  --shadow-datepicker: -5px 0 0 #262d3c, 5px 0 0 #262d3c;
+  --shadow-focus-ring: 0px 0px 0px 4px rgba(70, 95, 255, 0.12);
+  --shadow-slider-navigation: 0px 1px 2px 0px rgba(16, 24, 40, 0.1),
+    0px 1px 3px 0px rgba(16, 24, 40, 0.1);
+  --shadow-tooltip: 0px 4px 6px -2px rgba(16, 24, 40, 0.05),
+    -8px 0px 20px 8px rgba(16, 24, 40, 0.05);
+
+  --drop-shadow-4xl: 0 35px 35px rgba(0, 0, 0, 0.25), 0 45px 65px rgba(0, 0, 0, 0.15);
+
+  --z-index-1: 1;
+  --z-index-9: 9;
+  --z-index-99: 99;
+  --z-index-999: 999;
+  --z-index-9999: 9999;
+  --z-index-99999: 99999;
+  --z-index-999999: 999999;
+}
+
+@utility menu-item {
+  @apply relative flex items-center w-full gap-3 px-3 py-2 font-medium rounded-lg text-theme-sm;
+}
+@utility menu-item {
+  @apply relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium;
+}
+
+@utility menu-item-active {
+  @apply bg-brand-50 text-brand-500 dark:bg-brand-500/[0.12] dark:text-brand-400;
+}
+@utility menu-item-active {
+  @apply bg-brand-50 text-brand-500 dark:bg-brand-500/[0.12] dark:text-brand-400;
+}
+
+@utility menu-item-inactive {
+  @apply text-gray-700 hover:bg-gray-100 group-hover:text-gray-700 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-gray-300;
+}
+@utility menu-item-inactive {
+  @apply text-gray-700 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-gray-300;
+}
+
+@utility menu-item-icon-active {
+  @apply text-brand-500 dark:text-brand-400;
+}
+@utility menu-item-icon-active {
+  @apply text-brand-500 dark:text-brand-400;
+}
+
+@utility menu-item-icon-inactive {
+  @apply text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-300;
+}
+@utility menu-item-icon-inactive {
+  @apply text-gray-500 group-hover:text-gray-700 dark:text-gray-400 dark:group-hover:text-gray-300;
+}
+
+@utility no-scrollbar {
+  /* Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+@utility no-scrollbar {
+  /* Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@utility custom-scrollbar {
+  &::-webkit-scrollbar {
+    @apply size-1.5;
+  }
+
+  &::-webkit-scrollbar-track {
+    @apply rounded-full;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply bg-gray-200 rounded-full dark:bg-gray-700;
+  }
+}
+@utility custom-scrollbar {
+  &::-webkit-scrollbar {
+    @apply size-1.5;
+  }
+
+  &::-webkit-scrollbar-track {
+    @apply rounded-full;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-gray-200;
+  }
+}
+
+:root {
+  --permukaan: #fff;
+}
+.dark {
+  --permukaan: color-mix(in srgb, #fff 3%, var(--color-gray-900));
+  color-scheme: dark;
+}
+.dark .slip {
+  --permukaan: #fff;
+  color-scheme: light;
+}
+[x-cloak] {
+  display: none !important;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  body {
+    @apply relative z-1 bg-gray-50 font-outfit text-sm font-normal text-gray-700 dark:bg-gray-900 dark:text-gray-400;
+    font-variant-numeric: tabular-nums;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold text-gray-800 dark:text-white/90;
+  }
+  h1 {
+    @apply text-xl;
+  }
+  h2 {
+    @apply mt-8 mb-4 text-lg;
+  }
+  h3 {
+    @apply mb-4 text-base;
+  }
+  p {
+    @apply mb-3;
+  }
+  b {
+    @apply font-semibold;
+  }
+  ol {
+    @apply list-decimal space-y-1 ps-5;
+  }
+  a {
+    @apply text-brand-500 dark:text-brand-400;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+@layer components {
+  .mute {
+    @apply text-gray-500 dark:text-gray-400;
+  }
+  .kecil {
+    @apply text-sm;
+  }
+  .merah {
+    @apply text-error-600 dark:text-error-400;
+  }
+
+  /* Tombol: varian outline, default, dan destructive */
+  .btn {
+    @apply inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[10px] border border-gray-300 bg-white px-4 text-sm font-medium whitespace-nowrap text-gray-700 shadow-theme-xs transition-colors select-none hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700/50 dark:hover:text-white;
+  }
+  .btn + .btn {
+    @apply ms-3;
+  }
+  :where(.aksi, dialog footer, .flex, .saring) > .btn + .btn {
+    @apply ms-0;
+  }
+  .btn.utama {
+    @apply border-transparent bg-brand-500 text-white hover:bg-brand-600 dark:bg-brand-500 dark:hover:bg-brand-600;
+  }
+  .btn.bahaya {
+    @apply text-error-600 hover:bg-error-50 hover:text-error-700 dark:text-error-400 dark:hover:bg-error-500/10 dark:hover:text-error-400;
+  }
+  dialog footer .btn.bahaya {
+    @apply border-transparent bg-error-600 text-white hover:bg-error-700 hover:text-white dark:bg-error-600 dark:text-white dark:hover:bg-error-700 dark:hover:text-white;
+  }
+  .btn.k {
+    @apply h-9 rounded-lg px-3.5;
+  }
+  .btn.lebar {
+    @apply h-11 w-full;
+  }
+  .btn[disabled],
+  .btn.mati {
+    @apply cursor-not-allowed border-gray-200 bg-gray-100 text-gray-500 shadow-none hover:bg-gray-100 dark:border-gray-800 dark:bg-gray-800 dark:text-gray-500 dark:hover:bg-gray-800 dark:hover:text-gray-500;
+  }
+  .tautan {
+    @apply py-1.5 text-sm font-medium whitespace-nowrap text-brand-500 hover:underline dark:text-brand-400;
+  }
+
+  .lencana {
+    @apply inline-flex h-6 w-fit items-center rounded-lg bg-gray-100 px-2 text-xs font-medium whitespace-nowrap text-gray-700 dark:bg-white/5 dark:text-white/80;
+  }
+  .lencana.ok {
+    @apply bg-success-50 text-success-700 dark:bg-success-500/15 dark:text-success-400;
+  }
+  .lencana.warn {
+    @apply bg-warning-50 text-warning-700 dark:bg-warning-500/15 dark:text-warning-400;
+  }
+  .lencana.bad {
+    @apply bg-error-50 text-error-700 dark:bg-error-500/15 dark:text-error-400;
+  }
+  .lencana.info {
+    @apply bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300;
+  }
+
+  .kartu {
+    @apply rounded-2xl border border-gray-200 bg-(--permukaan) p-5 md:p-6 dark:border-gray-800;
+  }
+  .kartu > :last-child {
+    @apply mb-0;
+  }
+  .dua {
+    @apply grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2;
+  }
+  .dua > * {
+    @apply min-w-0;
+  }
+
+  /* Kartu angka */
+  .empat {
+    @apply mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 xl:grid-cols-4;
+  }
+  .empat .kartu > svg {
+    @apply mb-5 size-12! rounded-xl bg-gray-100 p-3 text-gray-800 dark:bg-gray-800 dark:text-white/90;
+  }
+  .empat .kartu > span {
+    @apply block text-sm text-gray-500 dark:text-gray-400;
+  }
+  .empat .kartu > b {
+    @apply mt-2 mb-1 block text-xl font-bold whitespace-nowrap text-gray-800 dark:text-white/90;
+  }
+
+  .tab {
+    @apply no-scrollbar mb-6 flex w-fit max-w-full gap-0.5 overflow-x-auto rounded-lg bg-gray-100 p-0.5 dark:bg-white/5;
+  }
+  .tab a {
+    @apply flex h-9 items-center rounded-md px-3.5 text-sm font-medium whitespace-nowrap text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white;
+  }
+  .tab a.aktif {
+    @apply bg-white text-gray-900 shadow-theme-xs dark:bg-gray-800 dark:text-white;
+  }
+  .ruas {
+    @apply mb-1.5 flex gap-1;
+  }
+  .ruas i {
+    @apply h-1.5 w-6 rounded-full bg-gray-200 dark:bg-gray-700;
+  }
+  .ruas i.s {
+    @apply bg-success-500;
+  }
+  .ruas i.k {
+    @apply bg-brand-500;
+  }
+
+  /* Tabel */
+  .bungkus {
+    @apply custom-scrollbar overflow-auto rounded-2xl border border-gray-200 bg-(--permukaan) dark:border-gray-800;
+  }
+  .t {
+    @apply w-full border-separate border-spacing-0;
+  }
+  .t th {
+    @apply sticky top-0 z-2 border-b border-gray-100 bg-(--permukaan) px-5 py-3 text-start text-xs font-medium whitespace-nowrap text-gray-500 dark:border-gray-800 dark:text-gray-400;
+  }
+  .t td {
+    @apply border-t border-gray-100 px-5 py-3.5 align-middle text-gray-500 dark:border-gray-800 dark:text-gray-400;
+  }
+  .t tbody tr:first-child td {
+    @apply border-t-0;
+  }
+  .t tbody tr:hover td {
+    @apply bg-gray-50 dark:bg-gray-800;
+  }
+  .t .r {
+    @apply text-end whitespace-nowrap;
+  }
+  .t td.r {
+    @apply text-gray-700 dark:text-gray-300;
+  }
+  .t td.b,
+  .t td b {
+    @apply font-medium text-gray-800 dark:text-white/90;
+  }
+  .t a.b {
+    @apply font-medium;
+  }
+  .t tfoot td {
+    @apply sticky bottom-0 border-gray-200 bg-gray-50 font-semibold text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-white/90;
+  }
+  .t td.a {
+    @apply text-end whitespace-nowrap;
+  }
+  .t td.a > * {
+    @apply ms-2;
+  }
+  .t td.a form {
+    @apply inline;
+  }
+  .t.rapat th {
+    @apply px-1.5 first:ps-4 last:pe-4;
+  }
+  .t.rapat td {
+    @apply px-1.5 py-1.5 first:ps-4 last:pe-4;
+  }
+  .t.rapat .btn.k {
+    @apply h-8 px-3;
+  }
+  .t.rapat td:nth-child(-n + 3) {
+    @apply whitespace-nowrap;
+  }
+  .t.rapat td.a {
+    @apply sticky end-0 bg-(--permukaan);
+  }
+  .t td.kosong,
+  .kosong {
+    @apply p-10 text-center text-gray-500 dark:text-gray-400;
+  }
+  .btg {
+    @apply flex min-w-42 items-center gap-2 font-medium;
+  }
+  .btg i {
+    @apply h-3 min-w-1 rounded-e-sm bg-brand-500;
+  }
+  .hlm {
+    @apply mt-4 flex flex-wrap items-center justify-between gap-3 text-gray-500 dark:text-gray-400;
+  }
+  .hlm div {
+    @apply flex gap-3;
+  }
+
+  /* Isian */
+  .isian {
+    @apply mb-4 block text-sm font-medium text-gray-700 dark:text-gray-300;
+  }
+  .isian small {
+    @apply mt-1.5 block text-xs font-normal text-gray-500 dark:text-gray-400;
+  }
+  .isian small.e {
+    @apply text-error-600 dark:text-error-400;
+  }
+  .isian input:not([type='checkbox']),
+  .isian select,
+  .isian textarea,
+  .slipkiri input {
+    @apply mt-1.5 block h-11 w-full min-w-0 rounded-[10px] border border-gray-300 bg-white px-4 text-sm font-normal text-gray-800 shadow-theme-xs outline-hidden transition-colors placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/20 disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-100/50 disabled:text-gray-500 disabled:shadow-none dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-gray-500 dark:focus:border-brand-500/40 dark:disabled:border-gray-800 dark:disabled:bg-gray-800/50 dark:disabled:text-gray-500;
+  }
+  .isian input[readonly] {
+    @apply bg-gray-50 dark:bg-gray-800/50;
+  }
+  .isian select {
+    @apply appearance-none bg-no-repeat pe-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none'%3E%3Cpath d='M4.792 7.396 10 12.604l5.208-5.208' stroke='%23667085' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+  }
+  .isian textarea {
+    @apply h-24 resize-y py-2.5;
+  }
+  .isian input[type='file'] {
+    @apply cursor-pointer overflow-hidden ps-0 text-gray-500 file:me-4 file:h-full file:cursor-pointer file:border-0 file:border-e file:border-solid file:border-gray-200 file:bg-gray-50 file:px-3.5 file:text-sm file:font-medium file:text-gray-700 hover:file:bg-gray-100 dark:text-gray-400 dark:file:border-gray-800 dark:file:bg-white/5 dark:file:text-gray-300;
+  }
+  .isian .salah {
+    @apply border-error-500! ring-3 ring-error-500/20;
+  }
+  .saring {
+    @apply mb-6 flex flex-wrap items-end gap-4;
+  }
+  .saring .isian {
+    @apply mb-0 min-w-0 flex-[1_1_180px] sm:max-w-55;
+  }
+  .saring .isian.besar {
+    @apply flex-[1_1_260px] sm:max-w-85;
+  }
+  .saring .btn {
+    @apply h-11;
+  }
+  .kisi {
+    @apply grid grid-cols-1 gap-x-4 sm:grid-cols-[repeat(var(--k,2),minmax(0,1fr))];
+  }
+  .kisi .l2 {
+    @apply sm:col-span-2;
+  }
+  .kisi .lp {
+    @apply col-span-full;
+  }
+  .centang {
+    @apply mt-2 mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-[repeat(var(--k,2),minmax(0,1fr))];
+  }
+  .centang label {
+    @apply flex cursor-pointer items-center gap-2.5 rounded-[10px] border border-gray-300 px-3 py-2.5 text-sm font-medium text-gray-700 has-checked:border-brand-500 has-checked:bg-brand-50 has-checked:text-brand-600 dark:border-gray-700 dark:text-gray-300 dark:has-checked:border-brand-500/50 dark:has-checked:bg-brand-500/10 dark:has-checked:text-brand-300;
+  }
+  .centang input {
+    @apply size-4 shrink-0 accent-brand-500;
+  }
+  .t input.sel {
+    @apply h-9 w-full min-w-12 rounded-lg border border-gray-200 bg-transparent px-2.5 text-end text-sm text-gray-800 outline-hidden placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/20 dark:border-gray-700 dark:text-white/90 dark:placeholder:text-gray-500;
+  }
+  .t input.sel.isi {
+    @apply border-gray-400 font-medium dark:border-gray-500;
+  }
+  .t input.kiri {
+    @apply text-start;
+  }
+
+  .dl {
+    @apply grid grid-cols-[auto_1fr] gap-y-3;
+  }
+  .dl dt {
+    @apply text-gray-500 dark:text-gray-400;
+  }
+  .dl dd {
+    @apply ps-5 text-end font-medium text-gray-800 dark:text-white/90;
+  }
+  .dl .t {
+    @apply w-auto border-t border-gray-200 pt-3 font-semibold text-gray-800 dark:border-gray-800 dark:text-white/90;
+  }
+
+  .pesan {
+    @apply mb-6 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3 font-medium text-gray-800 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-white/90;
+  }
+  .pesan.ok {
+    @apply border-success-300 bg-success-50 dark:border-success-500/30 dark:bg-success-500/10;
+  }
+  .pesan.warn {
+    @apply border-warning-300 bg-warning-50 dark:border-warning-500/30 dark:bg-warning-500/10;
+  }
+  .pesan.bad {
+    @apply border-error-300 bg-error-50 dark:border-error-500/30 dark:bg-error-500/10;
+  }
+  .pesan .kanan {
+    @apply sm:float-end;
+  }
+  .masalah {
+    @apply grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 border-t border-gray-100 px-5 py-2.5 first:border-t-0 lg:grid-cols-[110px_200px_1fr_auto] dark:border-gray-800;
+  }
+
+  /* Popup */
+  dialog {
+    @apply m-auto max-h-[calc(100dvh-2rem)] w-[min(var(--w,580px),calc(100vw-2rem))] overflow-hidden rounded-2xl border border-gray-200 bg-white p-0 text-sm text-gray-700 shadow-theme-lg backdrop:bg-black/50 backdrop:backdrop-blur-xs dark:border-gray-800 dark:bg-gray-dark dark:text-gray-300 dark:backdrop:bg-black/70;
+  }
+  dialog[open] {
+    @apply flex flex-col;
+    animation: popup 0.12s ease-out;
+  }
+  dialog .bungkus,
+  dialog .t {
+    --permukaan: #fff;
+  }
+  .dark dialog .bungkus,
+  .dark dialog .t {
+    --permukaan: var(--color-gray-dark);
+  }
+  dialog header {
+    @apply flex items-start justify-between gap-4 px-6 pt-6 pb-4;
+  }
+  dialog header h2 {
+    @apply my-0;
+  }
+  dialog header p {
+    @apply mt-1 mb-0 text-gray-500 dark:text-gray-400;
+  }
+  dialog form {
+    @apply flex min-h-0 flex-1 flex-col;
+  }
+  dialog .badan {
+    @apply custom-scrollbar min-h-0 flex-1 overflow-auto px-6 pt-1 pb-5;
+  }
+  dialog footer {
+    @apply flex flex-wrap justify-end gap-3 border-t border-gray-100 px-6 py-4 dark:border-gray-800;
+  }
+  dialog.samping {
+    --w: 540px;
+    @apply me-0 h-dvh max-h-dvh rounded-none border-y-0 border-e-0;
+  }
+  .tutup {
+    @apply -me-2 -mt-1 inline-flex size-9 shrink-0 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-white/5 dark:hover:text-white;
+  }
+
+  .aksi {
+    @apply flex flex-wrap items-center gap-3;
+  }
+  .aksi form {
+    @apply contents;
+  }
+
+  .berkas {
+    @apply mb-3 flex items-center gap-3.5 rounded-xl border border-gray-200 bg-(--permukaan) px-3.5 py-3 dark:border-gray-800;
+  }
+  .berkas.aktif {
+    @apply border-brand-300 bg-brand-50 dark:border-brand-500/40 dark:bg-brand-500/10;
+  }
+  .berkas .pdf {
+    @apply grid size-11 shrink-0 place-items-center rounded-lg bg-error-50 text-xs font-semibold text-error-700 dark:bg-error-500/15 dark:text-error-400;
+  }
+  .berkas div {
+    @apply min-w-0 flex-1 wrap-anywhere;
+  }
+  .berkas small {
+    @apply mt-0.5 block text-xs text-gray-500 dark:text-gray-400;
+  }
+  .tampil {
+    @apply h-180 w-full rounded-2xl border border-gray-200 bg-gray-100 dark:border-gray-800 dark:bg-gray-800;
+  }
+
+  #toast {
+    @apply fixed end-6 bottom-6 z-99999 max-w-[min(460px,calc(100vw-3rem))] rounded-xl border border-success-500 bg-success-50 px-4 py-3 font-medium text-gray-800 shadow-theme-lg dark:border-success-500/40 dark:bg-gray-dark dark:text-white/90;
+  }
+  #toast.bad {
+    @apply border-error-500 bg-error-50 dark:border-error-500/40 dark:bg-gray-dark;
+  }
+
+  .saklar {
+    @apply flex items-start gap-3.5;
+  }
+  .saklar button {
+    @apply mt-0.5 inline-flex h-6 w-13 shrink-0 items-center rounded-full bg-gray-300 p-0.5 transition-colors hover:bg-gray-400 disabled:cursor-not-allowed disabled:opacity-60 aria-checked:bg-brand-500 aria-checked:hover:bg-brand-600 dark:bg-gray-700 dark:hover:bg-gray-600 dark:aria-checked:bg-brand-500 dark:aria-checked:hover:bg-brand-600;
+  }
+  .saklar button i {
+    @apply block h-5 w-[30px] rounded-full bg-white shadow-theme-sm transition-transform;
+  }
+  .saklar button[aria-checked='true'] i {
+    @apply translate-x-[18px];
+  }
+  .saklar b,
+  .saklar span {
+    @apply block;
+  }
+  .saklar b {
+    @apply text-gray-800 dark:text-white/90;
+  }
+
+  /* Grafik laporan */
+  .grafik .g {
+    @apply grid h-10 w-full grid-cols-[150px_1fr] items-center rounded-lg px-2 text-start text-sm text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-white/5;
+  }
+  .grafik .g > span {
+    @apply truncate pe-3;
+  }
+  .grafik .g div {
+    @apply flex items-center gap-2.5 font-medium whitespace-nowrap text-gray-800 dark:text-white/90;
+  }
+  .grafik .g i {
+    @apply h-3.5 min-w-1 rounded-e-sm bg-brand-500;
+  }
+  .kolom {
+    @apply grid auto-cols-fr grid-flow-col items-end;
+  }
+  .kolom div {
+    @apply text-center text-xs text-gray-500 dark:text-gray-400;
+  }
+  .kolom b {
+    @apply block text-sm text-gray-800 dark:text-white/90;
+  }
+  .kolom i {
+    @apply mx-auto mt-1 block w-10 rounded-t-[5px] bg-brand-200 dark:bg-brand-500/40;
+  }
+  .kolom div:last-child i {
+    @apply bg-brand-500 dark:bg-brand-500;
+  }
+  .kolom span {
+    @apply block border-t border-gray-200 pt-2 dark:border-gray-800;
+  }
+
+  /* Slip, sama dengan yang dicetak di PDF */
+  .slip {
+    @apply rounded-2xl border border-gray-200 bg-white p-6 text-gray-700 md:px-9 md:py-8;
+  }
+  .kop {
+    @apply mb-4 flex items-center gap-4 border-b-3 border-rss pb-3;
+  }
+  .kop img {
+    @apply h-11;
+  }
+  .kop b {
+    @apply block text-base text-gray-800;
+  }
+  .slip .dua {
+    @apply mb-4 gap-x-11;
+  }
+  .slip h4 {
+    @apply mb-2 text-sm font-semibold text-rss;
+  }
+  .slip .dl {
+    @apply gap-y-1.5;
+  }
+  .slip .terima {
+    @apply flex flex-wrap items-center justify-between gap-2 bg-rss px-5 py-3.5 font-semibold text-white;
+  }
+  .slip .terima b {
+    @apply text-xl;
+  }
+  .kartu.slipkiri {
+    @apply self-start overflow-hidden p-0;
+  }
+  .slipkiri input {
+    @apply mx-4 my-4 w-[calc(100%-2rem)];
+  }
+  .slipkiri div {
+    @apply custom-scrollbar max-h-160 overflow-auto;
+  }
+  .slipkiri a {
+    @apply flex justify-between gap-3 border-t border-gray-100 px-5 py-3 text-gray-700 hover:bg-gray-50 dark:border-gray-800 dark:text-gray-300 dark:hover:bg-white/5;
+  }
+  .slipkiri a.aktif {
+    @apply bg-brand-50 font-medium text-brand-600 dark:bg-brand-500/10 dark:text-brand-300;
+  }
+}
+
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  #sidebar,
+  #kepala,
+  .aksi,
+  .tab,
+  .saring,
+  .langkah,
+  #toast,
+  .takcetak {
+    display: none !important;
+  }
+  #isi-halaman {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body {
+    background: #fff;
+    font-size: 11px;
+  }
+  .bungkus {
+    overflow: visible;
+    border: 0;
+  }
+  .t th,
+  .t tfoot td {
+    position: static;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

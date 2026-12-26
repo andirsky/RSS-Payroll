@@ -7,7 +7,7 @@
 <x-popup id="baru" judul="Tambah perusahaan" sub="Setelah disimpan, lanjutkan dengan lokasi kerja." :aksi="route('perusahaan.store')" simpan="Simpan perusahaan" lebar="920">
     @include('perusahaan.profil-isian', ['c' => null])
     <b class="kecil">Jenis tenaga kerja yang dipakai</b>
-    <div class="centang" style="--k:4">@foreach ($jenis as $j)<label><input type="checkbox" name="jenis[]" value="{{ $j->id }}">{{ $j->name }}</label>@endforeach</div>
+    <div class="centang [--k:4]">@foreach ($jenis as $j)<label><input type="checkbox" name="jenis[]" value="{{ $j->id }}">{{ $j->name }}</label>@endforeach</div>
 </x-popup>
 @endif
 </x-hal>
