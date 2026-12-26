@@ -38,16 +38,16 @@ class KaryawanController extends Controller
 
     public function index(Request $r)
     {
-        $f = ['cari' => mb_substr(trim((string) $r->query('cari')), 0, 60), 'perusahaan' => trim((string) $r->query('perusahaan')), 'keadaan' => $r->query('keadaan', 'aktif'), 'data' => $r->query('data', '')];
+        $f = ['cari' => mb_substr(trim((string) $r->query('cari')), 0, 60), 'perusahaan' => trim((string) $r->query('perusahaan')), 'keadaan' => $r->query('keadaan', 'semua'), 'data' => $r->query('data', '')];
         $q = Employee::with('client', 'location', 'jobType')
             ->when($f['cari'], fn ($x, $c) => $x->where(fn ($w) => $w->where('name', 'like', "%$c%")->orWhere('nik', 'like', "%$c%")->orWhere('number', 'like', "%$c%")))
             ->when($f['perusahaan'], fn ($x, $n) => $x->whereRelation('client', 'name', 'like', "%$n%"))
-            ->when($f['keadaan'] === 'aktif', fn ($x) => $x->active())->when($f['keadaan'] === 'keluar', fn ($x) => $x->where('leave_date', '<', today()))
+            ->when($f['keadaan'] === 'aktif', fn ($x) => $x->active())->when($f['keadaan'] === 'keluar', fn ($x) => $x->left())
             ->when($f['data'] === 'kurang', fn ($x) => $x->incomplete())->when($f['data'] === 'berkas', fn ($x) => $x->whereNull('doc_path'))->orderBy('number');
         if ($r->has('unduh')) {
-            $t = new Tabel('Data Karyawan', 'per '.tglp(now()), [['Nomor', 'teks'], ['Nama', 'tebal'], ['NIK', 'teks'], ['Perusahaan', 'teks'], ['Lokasi', 'teks'], ['Jenis tenaga kerja', 'teks'], ['Tanggal masuk', 'tgl'], ['Kontrak berakhir', 'tgl'], ['Gaji pokok', 'rp'], ['Tunjangan', 'rp'], ['PTKP', 'teks'], ['Bank', 'teks'], ['Rekening', 'teks'], ['BPJS TK', 'teks'], ['BPJS Kesehatan', 'teks']]);
+            $t = new Tabel('Data Karyawan', 'per '.tglp(now()), [['Nomor', 'teks'], ['Nama', 'tebal'], ['NIK', 'teks'], ['Perusahaan', 'teks'], ['Lokasi', 'teks'], ['Jenis tenaga kerja', 'teks'], ['Tanggal masuk', 'tgl'], ['Kontrak berakhir', 'tgl'], ['Status', 'teks'], ['Gaji pokok', 'rp'], ['Tunjangan', 'rp'], ['PTKP', 'teks'], ['Bank', 'teks'], ['Rekening', 'teks'], ['BPJS TK', 'teks'], ['BPJS Kesehatan', 'teks']]);
             foreach ($q->get() as $e) {
-                $t->baris[] = [$e->number, $e->name, $e->nik, $e->client->name, $e->location->name, $e->jobType->name, $e->join_date, $e->contract_end, $e->basic, $e->allowances(), $e->ptkp, $e->bank, $e->account_number, $e->bpjs_tk, $e->bpjs_kes];
+                $t->baris[] = [$e->number, $e->name, $e->nik, $e->client->name, $e->location->name, $e->jobType->name, $e->join_date, $e->contract_end, $e->status()[0], $e->basic, $e->allowances(), $e->ptkp, $e->bank, $e->account_number, $e->bpjs_tk, $e->bpjs_kes];
             }
 
             return $t->jawab($r);

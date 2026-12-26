@@ -649,6 +649,23 @@ class AlurTest extends TestCase
         $this->sebagai('operasional')->get("/slip/{$p->id}/semua")->assertForbidden();
     }
 
+    public function test_status_keluar_tampil_di_daftar_sejak_tanggal_keluar(): void
+    {
+        $this->sebagai('hr');
+        $e = Employee::find(1);
+        $cari = fn (string $keadaan) => $this->get('/karyawan?cari='.$e->number.($keadaan ? "&keadaan=$keadaan" : ''));
+
+        $e->update(['leave_date' => today()->addDay(), 'leave_reason' => 'Diberhentikan']);
+        $cari('aktif')->assertSee('Akan keluar '.tgl(today()->addDay()));
+        $cari('keluar')->assertSee('Tidak ada karyawan yang cocok');
+
+        $this->post("/karyawan/{$e->id}/keluar", ['leave_date' => today()->toDateString(), 'alasan' => 'Diberhentikan'])->assertSessionHasNoErrors();
+        $cari('')->assertSee('Keluar '.tgl(today()));
+        $cari('keluar')->assertSee('Keluar '.tgl(today()));
+        $cari('aktif')->assertSee('Tidak ada karyawan yang cocok');
+        $this->assertTrue(Employee::workedBetween(today()->startOfMonth(), today()->endOfMonth())->whereKey($e->id)->exists());
+    }
+
     public function test_cadangan_tanpa_mysqldump_berisi_semua_tabel(): void
     {
         $this->c->update(['address' => "Jalan O'Hara \\ 1\nLantai 2; \"A\""]);

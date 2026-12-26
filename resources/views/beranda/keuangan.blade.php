@@ -26,7 +26,7 @@
 <h2>Perlu perhatian</h2>
 <div class="bungkus"><table class="t"><tbody>
 @foreach ($habis as $h)<tr><td>Kontrak karyawan {{ $h->client->name }} berakhir dalam 30 hari, siapkan kompensasinya</td><td><x-lencana j="warn">{{ $h->n }} orang</x-lencana></td><td class="a"><a class="btn k" href="{{ route('kompensasi') }}">Buka</a></td></tr>@endforeach
-@if ($jumlahKurang)<tr><td>Karyawan dengan NIK, rekening, atau BPJS belum lengkap</td><td><x-lencana j="bad">{{ $jumlahKurang }} orang</x-lencana></td><td class="a"><a class="btn k" href="{{ route('karyawan', ['data' => 'kurang']) }}">Lihat</a></td></tr>@endif
+@if ($jumlahKurang)<tr><td>Karyawan dengan NIK, rekening, atau BPJS belum lengkap</td><td><x-lencana j="bad">{{ $jumlahKurang }} orang</x-lencana></td><td class="a"><a class="btn k" href="{{ route('karyawan', ['data' => 'kurang', 'keadaan' => 'aktif']) }}">Lihat</a></td></tr>@endif
 @foreach ($sandi as $s)<tr><td>{{ $s->name }} meminta sandi baru</td><td><x-lencana j="warn">Lupa sandi</x-lencana></td><td class="a"><a class="btn k" href="{{ route('pengguna') }}">Buka</a></td></tr>@endforeach
 @if ($habis->isEmpty() && ! $jumlahKurang && $sandi->isEmpty())<tr><td class="kosong">Tidak ada yang perlu diperhatikan.</td></tr>@endif
 </tbody></table></div>

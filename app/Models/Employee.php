@@ -45,9 +45,25 @@ class Employee extends Model
         return $this->hasMany(PayrollItem::class);
     }
 
+    /** Mulai tanggal keluarnya, karyawan tidak lagi aktif. Gajinya tetap dihitung sampai tanggal itu lewat scopeWorkedBetween. */
     public function scopeActive(Builder $q): void
     {
-        $q->where(fn ($w) => $w->whereNull('leave_date')->orWhere('leave_date', '>=', today()));
+        $q->where(fn ($w) => $w->whereNull('leave_date')->orWhere('leave_date', '>', today()));
+    }
+
+    public function scopeLeft(Builder $q): void
+    {
+        $q->where('leave_date', '<=', today());
+    }
+
+    /** @return array{0: string, 1: string} tulisan dan warna lencana */
+    public function status(): array
+    {
+        return match (true) {
+            $this->leave_date === null => ['Aktif', 'ok'],
+            $this->leave_date->lte(today()) => ['Keluar '.tgl($this->leave_date), ''],
+            default => ['Akan keluar '.tgl($this->leave_date), 'warn'],
+        };
     }
 
     /** Pernah bekerja di rentang tanggal ini. */
