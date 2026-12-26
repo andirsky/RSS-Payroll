@@ -32,3 +32,4 @@ Thumbs.db
 /bootstrap/cache/*.php
 /storage/app/private/*
 /template*
+/paket-hosting

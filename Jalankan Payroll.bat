@@ -1,8 +1,9 @@
 @echo off
 title Payroll RSS - jangan ditutup selama dipakai
-set PHP=C:\laragon\bin\php\php-8.3.33-Win32-vs16-x64\php.exe
+set PHP=
+for /d %%D in (C:\laragon\bin\php\php-8.3*) do set PHP=%%D\php.exe
 if not exist "%PHP%" (
-  echo PHP tidak ditemukan di %PHP%
+  echo PHP 8.3 tidak ditemukan di C:\laragon\bin\php
   pause
   exit /b 1
 )

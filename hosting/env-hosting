@@ -1,0 +1,26 @@
+APP_NAME="Payroll RSS"
+APP_ENV=production
+APP_KEY={KUNCI}
+APP_DEBUG=false
+APP_LOCALE=id
+APP_TIMEZONE=Asia/Makassar
+
+# Ganti dengan alamat aplikasi Anda
+APP_URL=https://payroll.domainanda.com
+
+# Isi dari cPanel, menu MySQL Databases. Sandi tetap di dalam tanda kutip.
+DB_CONNECTION=mysql
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=ganti_nama_database
+DB_USERNAME=ganti_nama_pengguna
+DB_PASSWORD='ganti_sandi_database'
+
+SESSION_DRIVER=file
+SESSION_SECURE_COOKIE=true
+CACHE_STORE=file
+QUEUE_CONNECTION=sync
+LOG_CHANNEL=daily
+LOG_LEVEL=warning
+
+AKUN_CONTOH=false

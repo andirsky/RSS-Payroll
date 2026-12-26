@@ -1,5 +1,5 @@
 <x-hal :judul="$salam" :sub="$hari" aktif="Beranda" :jejak="['Beranda']">
-<h2 style="margin-top:0">Usulan dari operasional</h2>
+<h2 class="mt-0">Usulan dari operasional</h2>
 <div class="bungkus"><table class="t"><thead><tr><th>Nama</th><th>Perubahan</th><th>Perusahaan dan lokasi</th><th>Tanggal</th><th></th></tr></thead><tbody>
 @forelse ($usulan as $p)<tr><td class="b">{{ $p->name }}</td><td>{{ $p::TYPES[$p->type] }}</td><td>{{ $p->client->name }}{{ $p->location ? ', '.$p->location->name : '' }}</td><td>{{ tgl($p->effective_date) }}</td><td class="a"><a class="btn k utama" href="{{ route('usulan.daftar', ['buka' => $p->id]) }}">Periksa</a></td></tr>
 @empty<tr><td class="kosong" colspan="5">Tidak ada usulan yang menunggu.</td></tr>@endforelse</tbody></table></div>

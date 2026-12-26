@@ -26,20 +26,20 @@
     <div class="bungkus"><table class="t"><thead><tr><th>Nama lokasi</th><th>Kota</th><th>Penanggung jawab</th><th>Jenis tenaga kerja di lokasi ini</th><th class="r">Karyawan</th><th></th></tr></thead><tbody>
     @forelse ($c->locations as $l)<tr><td class="b">{{ $l->name }}</td><td>{{ $l->city ?: '–' }}</td><td>{{ $l->pic ?: '–' }}</td><td>{{ $l->jobTypes->pluck('name')->join(', ') }}</td><td class="r">{{ $l->employees_count }}</td><td class="a">@if ($ubah)<button class="btn k" data-buka="lokasi" data-isi='{{ data_json(['id' => $l->id, 'name' => $l->name, 'city' => $l->city, 'pic' => $l->pic, 'jenis' => $l->jobTypes->pluck('id')]) }}'>Ubah</button>@endif</td></tr>
     @empty<tr><td class="kosong" colspan="6">Belum ada lokasi. Tambahkan lokasi sebelum memasukkan karyawan.</td></tr>@endforelse</tbody></table></div>
-    <p class="mute kecil" style="margin-top:12px">Saat karyawan dimasukkan ke suatu lokasi, pilihan jenis tenaga kerja mengikuti daftar di atas.</p>
+    <p class="mute kecil mt-3">Saat karyawan dimasukkan ke suatu lokasi, pilihan jenis tenaga kerja mengikuti daftar di atas.</p>
 @elseif ($tab === 'jenis')
     <div class="bungkus"><table class="t"><thead><tr><th>Jenis tenaga kerja</th><th>Lokasi</th><th>Dibayar</th><th class="r">Gaji pokok</th><th class="r">Jumlah tunjangan</th><th class="r">Orang</th><th></th></tr></thead><tbody>
     @forelse ($c->rates->sortBy('jobType.name') as $x)<tr><td class="b">{{ $x->jobType->name }}</td><td>{{ $lokasiPer($x->job_type_id) }}</td><td>{{ ucfirst($x->pay_type) }}</td><td class="r">@if ($x->basic){{ rp($x->basic) }}@else<x-lencana j="bad">Belum diisi</x-lencana>@endif</td><td class="r">{{ rp(collect($x->only(App\Models\Employee::PAY))->sum() - $x->basic, '–') }}</td><td class="r">{{ $perJenis[$x->job_type_id] ?? '–' }}</td><td class="a">@if ($ubah)<button class="btn k" data-buka="tarif" data-isi='{{ data_json($x->only(['job_type_id', 'pay_type', ...App\Models\Employee::PAY])) }}'>Ubah</button>@endif</td></tr>
     @empty<tr><td class="kosong" colspan="7">Belum ada tarif.</td></tr>@endforelse</tbody></table></div>
-    <p class="mute kecil" style="margin-top:12px">Tarif ini terisi otomatis saat karyawan baru dimasukkan. Mengubah tarif tidak mengubah gaji yang sudah dibayar.</p>
+    <p class="mute kecil mt-3">Tarif ini terisi otomatis saat karyawan baru dimasukkan. Mengubah tarif tidak mengubah gaji yang sudah dibayar.</p>
 @elseif ($tab === 'pajak')
     @php $on = $c->tax_active; @endphp
-    <div class="kartu" style="margin-bottom:18px"><form method="post" action="{{ route('perusahaan.pajak', $c) }}" class="saklar">@csrf<input type="hidden" name="tax_active" value="{{ $on ? 0 : 1 }}"><button role="switch" aria-checked="{{ $on ? 'true' : 'false' }}" aria-label="Potongan PPh 21 {{ $c->name }}" @disabled(! $ubah)><i></i></button><div><b>{{ $on ? 'PPh 21 dipotong dari gaji' : 'PPh 21 tidak dipotong' }}</b><span class="mute">{{ $on ? 'Berlaku untuk semua karyawan '.$c->name.' dan muncul di slip gajinya.' : 'Berlaku untuk semua karyawan '.$c->name.'. Slip gajinya tidak memuat PPh 21.' }}</span></div></form></div>
+    <div class="kartu mb-4.5"><form method="post" action="{{ route('perusahaan.pajak', $c) }}" class="saklar">@csrf<input type="hidden" name="tax_active" value="{{ $on ? 0 : 1 }}"><button role="switch" aria-checked="{{ $on ? 'true' : 'false' }}" aria-label="Potongan PPh 21 {{ $c->name }}" @disabled(! $ubah)><i></i></button><div><b>{{ $on ? 'PPh 21 dipotong dari gaji' : 'PPh 21 tidak dipotong' }}</b><span class="mute">{{ $on ? 'Berlaku untuk semua karyawan '.$c->name.' dan muncul di slip gajinya.' : 'Berlaku untuk semua karyawan '.$c->name.'. Slip gajinya tidak memuat PPh 21.' }}</span></div></form></div>
     @if ($lama->isNotEmpty())<div class="pesan warn">Gaji {{ $lama->map->label()->join(', ') }} sudah dihitung sebelum pengaturan ini diubah. Tekan Hitung ulang di menu Hitung Gaji supaya ikut berubah.</div>@endif
     <h2>Perkiraan hitungan sebulan</h2>
     <div class="saring"><label class="isian besar">Cari di daftar ini<input data-cari="#pajak tbody tr" placeholder="Ketik nama, lokasi, atau PTKP"></label></div>
     <div id="pajak"><x-tabel :t="$t" rapat /></div>
-    <p class="mute kecil" style="margin-top:12px">Belum termasuk lembur, THR, dan kompensasi. Desember atau bulan keluar dihitung ulang untuk setahun. Status PTKP dan NPWP diisi di data karyawan.</p>
+    <p class="mute kecil mt-3">Belum termasuk lembur, THR, dan kompensasi. Desember atau bulan keluar dihitung ulang untuk setahun. Status PTKP dan NPWP diisi di data karyawan.</p>
 @else
     <div class="dua">
     @foreach ([
@@ -53,23 +53,23 @@
 @if ($ubah)
     <x-popup id="profil" judul="Ubah profil" :sub="$c->name" :aksi="route('perusahaan.update', $c)" lebar="920">@include('perusahaan.profil-isian')</x-popup>
     <x-popup id="lokasi" judul="Lokasi kerja" :sub="$c->name" :aksi="route('perusahaan.lokasi', $c)" simpan="Simpan lokasi" samping>
-        <input type="hidden" name="id" value="{{ old('id') }}"><x-isian label="Nama lokasi" name="name" required /><div class="grid"><x-isian label="Kota" name="city" /><x-isian label="Penanggung jawab" name="pic" /></div>
+        <input type="hidden" name="id" value="{{ old('id') }}"><x-isian label="Nama lokasi" name="name" required /><div class="kisi"><x-isian label="Kota" name="city" /><x-isian label="Penanggung jawab" name="pic" /></div>
         <b class="kecil">Jenis tenaga kerja di lokasi ini</b>
         <div class="centang">@foreach ($jenis as $j)<label><input type="checkbox" name="jenis[]" value="{{ $j->id }}" @checked(in_array($j->id, (array) old('jenis')))>{{ $j->name }}</label>@endforeach</div>
         @error('jenis')<p class="merah kecil">{{ $message }}</p>@enderror
         <p class="mute kecil">Yang dicentang muncul sebagai pilihan saat memasukkan karyawan di lokasi ini.</p>
     </x-popup>
     <x-popup id="tarif" judul="Jenis tenaga kerja dan tarif" :sub="$c->name" :aksi="route('perusahaan.tarif', $c)" samping>
-        <div class="grid"><x-isian label="Jenis tenaga kerja" name="job_type_id" :opsi="$jenis->pluck('name', 'id')" pilih="Pilih" required /><x-isian label="Dibayar" name="pay_type" :opsi="['bulanan' => 'Bulanan', 'harian' => 'Harian']" help="Harian: nilai di bawah adalah upah sehari" />
+        <div class="kisi"><x-isian label="Jenis tenaga kerja" name="job_type_id" :opsi="$jenis->pluck('name', 'id')" pilih="Pilih" required /><x-isian label="Dibayar" name="pay_type" :opsi="['bulanan' => 'Bulanan', 'harian' => 'Harian']" help="Harian: nilai di bawah adalah upah sehari" />
         @foreach ($pay as $k => $l)<x-isian :label="$l.' (Rp)'" :name="$k" rp value="0" />@endforeach
         <x-isian label="Berlaku mulai" name="effective_date" type="date" :value="today()->startOfMonth()" kelas="lp" help="Bulan sebelumnya tetap memakai tarif lama." /></div>
-        <div class="centang" style="--k:1"><label><input type="checkbox" name="terapkan" value="1">Terapkan juga ke semua karyawan jenis ini</label></div>
+        <div class="centang [--k:1]"><label><input type="checkbox" name="terapkan" value="1">Terapkan juga ke semua karyawan jenis ini</label></div>
     </x-popup>
     <x-popup id="aturan" judul="Ubah aturan hitung" :sub="$c->name" :aksi="route('perusahaan.aturan', $c)" simpan="Simpan aturan" samping>
-        <h3>Potongan absensi per hari (Rp)</h3><div class="grid" style="--k:3">@foreach (['cut_izin' => 'Izin', 'cut_sakit' => 'Sakit tanpa surat', 'cut_sakit_surat' => 'Sakit + surat', 'cut_alpa' => 'Alpa', 'cut_cuti' => 'Cuti'] as $k => $l)<x-isian :label="$l" :name="$k" :value="$c->$k" rp />@endforeach</div>
-        <h3>Iuran karyawan (%)</h3><div class="grid" style="--k:3">@foreach (['jht_emp' => 'JHT', 'jp_emp' => 'Pensiun', 'kes_emp' => 'Kesehatan'] as $k => $l)<x-isian :label="$l" :name="$k" :value="angka($c->$k, 3)" />@endforeach</div>
-        <h3>Iuran perusahaan (%)</h3><div class="grid" style="--k:3">@foreach (['jht_com' => 'JHT', 'jp_com' => 'Pensiun', 'kes_com' => 'Kesehatan', 'jkk_com' => 'JKK', 'jkm_com' => 'JKM'] as $k => $l)<x-isian :label="$l" :name="$k" :value="angka($c->$k, 3)" />@endforeach</div>
-        <h3>Cadangan per orang dan lembur</h3><div class="grid" style="--k:3"><x-isian label="THR (Rp)" name="reserve_thr" :value="$c->reserve_thr" rp /><x-isian label="Kompensasi (Rp)" name="reserve_kompensasi" :value="$c->reserve_kompensasi" rp /><x-isian label="Pembagi jam" name="overtime_divisor" type="number" :value="$c->overtime_divisor" /></div>
+        <h3>Potongan absensi per hari (Rp)</h3><div class="kisi [--k:3]">@foreach (['cut_izin' => 'Izin', 'cut_sakit' => 'Sakit tanpa surat', 'cut_sakit_surat' => 'Sakit + surat', 'cut_alpa' => 'Alpa', 'cut_cuti' => 'Cuti'] as $k => $l)<x-isian :label="$l" :name="$k" :value="$c->$k" rp />@endforeach</div>
+        <h3>Iuran karyawan (%)</h3><div class="kisi [--k:3]">@foreach (['jht_emp' => 'JHT', 'jp_emp' => 'Pensiun', 'kes_emp' => 'Kesehatan'] as $k => $l)<x-isian :label="$l" :name="$k" :value="angka($c->$k, 3)" />@endforeach</div>
+        <h3>Iuran perusahaan (%)</h3><div class="kisi [--k:3]">@foreach (['jht_com' => 'JHT', 'jp_com' => 'Pensiun', 'kes_com' => 'Kesehatan', 'jkk_com' => 'JKK', 'jkm_com' => 'JKM'] as $k => $l)<x-isian :label="$l" :name="$k" :value="angka($c->$k, 3)" />@endforeach</div>
+        <h3>Cadangan per orang dan lembur</h3><div class="kisi [--k:3]"><x-isian label="THR (Rp)" name="reserve_thr" :value="$c->reserve_thr" rp /><x-isian label="Kompensasi (Rp)" name="reserve_kompensasi" :value="$c->reserve_kompensasi" rp /><x-isian label="Pembagi jam" name="overtime_divisor" type="number" :value="$c->overtime_divisor" /></div>
     </x-popup>
 @endif
 </x-hal>

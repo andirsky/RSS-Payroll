@@ -8,10 +8,10 @@
 @endphp
 <x-hal :judul="$salam" :sub="$hari" aktif="Beranda" :jejak="['Beranda']">
 <div class="empat">
-    <div class="kartu"><span>Total gaji bulan ini</span><b>Rp{{ rp($papan->sum('items_sum_net')) }}</b><span>{{ rp($papan->sum('items_count')) }} karyawan di {{ $papan->count() }} perusahaan</span></div>
-    <div class="kartu"><span>Menunggu Anda</span><b>{{ $anda->count() }} perusahaan</b><span>Hitungan dan transfer</span></div>
-    <div class="kartu"><span>Menunggu absensi</span><b>{{ $draf->count() + $belumBuka->count() }} perusahaan</b><span>{{ Str::limit($draf->pluck('client.name')->concat($belumBuka->pluck('name'))->join(', '), 34) ?: 'Semua sudah masuk' }}</span></div>
-    <div class="kartu"><span>Sudah dibayar</span><b>{{ $bayar->count() }} dari {{ $papan->count() + $belumBuka->count() }}</b><span>{{ Str::limit($bayar->pluck('client.name')->join(', '), 34) ?: 'Belum ada' }}</span></div>
+    <div class="kartu"><x-ikon nama="Transfer Bank" /><span>Total gaji bulan ini</span><b>Rp{{ rp($papan->sum('items_sum_net')) }}</b><span>{{ rp($papan->sum('items_count')) }} karyawan di {{ $papan->count() }} perusahaan</span></div>
+    <div class="kartu"><x-ikon nama="Hitung Gaji" /><span>Menunggu Anda</span><b>{{ $anda->count() }} perusahaan</b><span>Hitungan dan transfer</span></div>
+    <div class="kartu"><x-ikon nama="Absensi" /><span>Menunggu absensi</span><b>{{ $draf->count() + $belumBuka->count() }} perusahaan</b><span>{{ Str::limit($draf->pluck('client.name')->concat($belumBuka->pluck('name'))->join(', '), 34) ?: 'Semua sudah masuk' }}</span></div>
+    <div class="kartu"><x-ikon nama="Slip Gaji" /><span>Sudah dibayar</span><b>{{ $bayar->count() }} dari {{ $papan->count() + $belumBuka->count() }}</b><span>{{ Str::limit($bayar->pluck('client.name')->join(', '), 34) ?: 'Belum ada' }}</span></div>
 </div>
 <h2>Penggajian {{ App\Models\Payroll::MONTHS[now()->month] }} {{ now()->year }}</h2>
 <div class="bungkus"><table class="t"><thead><tr><th>Perusahaan</th><th>Gajian</th><th>Langkah</th><th>Keadaan</th><th class="r">Karyawan</th><th class="r">Total diterima</th><th></th></tr></thead><tbody>

@@ -10,7 +10,7 @@
 <x-popup id="baru" judul="Buka absensi baru" sub="Hari kerja berlaku untuk semua karyawan perusahaan itu di bulan ini." :aksi="route('absensi.store')" simpan="Buka absensi" lebar="600">
 @include('partials.bulan-tahun')
 <x-isian label="Perusahaan" name="client_id" :opsi="$klien->mapWithKeys(fn ($c) => [$c->id => $c->name.' ('.$c->employees_count.' karyawan)'])" pilih="Pilih perusahaan" required />
-<div class="grid"><x-isian label="Hari kerja bulan ini" name="work_days" type="number" min="1" max="31" inputmode="numeric" required /><x-isian label="Tanggal gajian" name="pay_date" type="date" required /></div>
+<div class="kisi"><x-isian label="Hari kerja bulan ini" name="work_days" type="number" min="1" max="31" inputmode="numeric" required /><x-isian label="Tanggal gajian" name="pay_date" type="date" required /></div>
 <p class="mute kecil" id="kalender"></p></x-popup>
 <script>(()=>{const h={{ data_json($klien->pluck('payday', 'id')) }},f=document.querySelector('#baru form').elements,u=()=>{const y=+f.year.value,m=+f.month.value,a=new Date(y,m,0).getDate();let g=0;for(let d=1;d<=a;d++)if(!new Date(y,m-1,d).getDay())g++;f.pay_date.value=`${y}-${String(m).padStart(2,'0')}-${String(Math.min(h[f.client_id.value]||28,a)).padStart(2,'0')}`;f.work_days.max=a;document.getElementById('kalender').textContent=`${f.month.selectedOptions[0].text} ${y} ada ${a} hari, ${g} di antaranya hari Minggu. Kurangi juga hari libur lain yang berlaku di perusahaan ini.`},p=f.pay_date.value;f.month.onchange=f.year.onchange=f.client_id.onchange=u;u();if(p)f.pay_date.value=p;@if ($baru) addEventListener('load',()=>document.getElementById('baru').open||document.getElementById('baru').showModal()); @endif})()</script>
 @endif
