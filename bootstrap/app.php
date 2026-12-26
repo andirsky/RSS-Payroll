@@ -15,10 +15,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn () => route('login'));
 
         $middleware->alias(['menu' => App\Http\Middleware\BolehMenu::class]);
-
-        // Tunnel (ngrok/cloudflared) berjalan di laptop yang sama: percayai header X-Forwarded-* hanya dari localhost,
-        // agar tautan memakai https & alamat tunnel.
-        $middleware->trustProxies(at: ['127.0.0.1', '::1']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

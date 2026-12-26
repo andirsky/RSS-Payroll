@@ -666,6 +666,18 @@ class AlurTest extends TestCase
         $this->assertTrue(Employee::workedBetween(today()->startOfMonth(), today()->endOfMonth())->whereKey($e->id)->exists());
     }
 
+    public function test_https_hanya_dipercaya_dari_proxy_yang_terdaftar(): void
+    {
+        $tujuan = fn (string $ip) => $this->withServerVariables(['REMOTE_ADDR' => $ip])->withHeaders(['X-Forwarded-Proto' => 'https', 'X-Forwarded-For' => '203.0.113.9'])->get('http://localhost/karyawan')->headers->get('Location');
+
+        $this->assertSame('https://localhost/masuk', $tujuan('127.0.0.1'));
+        $this->assertSame('http://localhost/masuk', $tujuan('10.0.0.5'));
+
+        config(['trustedproxy.proxies' => '10.0.0.0/8, 192.168.1.1']);
+        $this->assertSame('https://localhost/masuk', $tujuan('10.0.0.5'));
+        $this->assertSame('http://localhost/masuk', $tujuan('198.51.100.7'));
+    }
+
     public function test_cadangan_tanpa_mysqldump_berisi_semua_tabel(): void
     {
         $this->c->update(['address' => "Jalan O'Hara \\ 1\nLantai 2; \"A\""]);
