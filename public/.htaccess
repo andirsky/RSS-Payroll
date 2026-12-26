@@ -1,14 +1,13 @@
-# File bertitik seperti .user.ini bukan untuk dibuka dari browser.
-<FilesMatch "^\.">
-    Require all denied
-</FilesMatch>
-
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
     </IfModule>
 
     RewriteEngine On
+
+    # File bertitik seperti .user.ini bukan untuk dibuka dari browser.
+    # Tidak memakai <FilesMatch>: server PHP Wasmer mengabaikan polanya dan menutup semua file.
+    RewriteRule (^|/)\.[^/]+$ - [F]
 
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
