@@ -25,7 +25,9 @@ Alpine.store("sidebar", {
         });
     },
     terapkan() {
-        akar.classList.toggle("sidebar-expanded", this.terbuka || this.ponsel || this.disentuh);
+        const buka = this.terbuka || this.ponsel || this.disentuh;
+        akar.classList.toggle("menu-gerak", buka);
+        akar.classList.toggle("sidebar-expanded", buka);
     },
     ganti() {
         if (lebar()) {
@@ -147,5 +149,6 @@ addEventListener("afterprint", () => akar.classList.toggle("dark", Alpine.store(
   });
 
   const salah = document.body.dataset.popup; if (salah && document.getElementById(salah)) buka(document.getElementById(salah));
-  const t = $('#toast'); if (t) setTimeout(() => t.remove(), t.classList.contains('bad') ? 12000 : 6000);
+  const t = $('#toast'); if (t) setTimeout(() => { t.classList.add('pergi'); setTimeout(() => t.remove(), 300); }, t.classList.contains('bad') ? 12000 : 6000);
+  setTimeout(() => akar.classList.remove('mulai'), 1200);
 })();

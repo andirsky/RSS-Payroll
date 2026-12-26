@@ -17,6 +17,7 @@
 @theme {
   --font-*: initial;
   --font-outfit: Outfit, Inter, sans-serif;
+  --ease-halus: cubic-bezier(0.22, 1, 0.36, 1);
 
   --breakpoint-*: initial;
   --breakpoint-2xsm: 375px;
@@ -319,6 +320,11 @@
   a {
     @apply text-brand-500 dark:text-brand-400;
   }
+  a,
+  button {
+    transition: 0.18s var(--ease-halus);
+    transition-property: color, background-color, border-color, box-shadow, scale;
+  }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand-500;
   }
@@ -337,7 +343,7 @@
 
   /* Tombol: varian outline, default, dan destructive */
   .btn {
-    @apply inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[10px] border border-gray-300 bg-white px-4 text-sm font-medium whitespace-nowrap text-gray-700 shadow-theme-xs transition-colors select-none hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700/50 dark:hover:text-white;
+    @apply inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-[10px] border border-gray-300 bg-white px-4 text-sm font-medium whitespace-nowrap text-gray-700 shadow-theme-xs select-none hover:bg-gray-50 hover:text-gray-800 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700/50 dark:hover:text-white;
   }
   .btn + .btn {
     @apply ms-3;
@@ -567,7 +573,7 @@
     @apply mt-2 mb-4 grid grid-cols-1 gap-2.5 sm:grid-cols-[repeat(var(--k,2),minmax(0,1fr))];
   }
   .centang label {
-    @apply flex cursor-pointer items-center gap-2.5 rounded-[10px] border border-gray-300 px-3 py-2.5 text-sm font-medium text-gray-700 has-checked:border-brand-500 has-checked:bg-brand-50 has-checked:text-brand-600 dark:border-gray-700 dark:text-gray-300 dark:has-checked:border-brand-500/50 dark:has-checked:bg-brand-500/10 dark:has-checked:text-brand-300;
+    @apply flex cursor-pointer items-center gap-2.5 rounded-[10px] border border-gray-300 px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors has-checked:border-brand-500 has-checked:bg-brand-50 has-checked:text-brand-600 dark:border-gray-700 dark:text-gray-300 dark:has-checked:border-brand-500/50 dark:has-checked:bg-brand-500/10 dark:has-checked:text-brand-300;
   }
   .centang input {
     @apply size-4 shrink-0 accent-brand-500;
@@ -616,11 +622,10 @@
 
   /* Popup */
   dialog {
-    @apply m-auto max-h-[calc(100dvh-2rem)] w-[min(var(--w,580px),calc(100vw-2rem))] overflow-hidden rounded-2xl border border-gray-200 bg-white p-0 text-sm text-gray-700 shadow-theme-lg backdrop:bg-black/50 backdrop:backdrop-blur-xs dark:border-gray-800 dark:bg-gray-dark dark:text-gray-300 dark:backdrop:bg-black/70;
+    @apply m-auto max-h-[calc(100dvh-2rem)] w-[min(var(--w,580px),calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-0 text-sm text-gray-700 shadow-theme-lg backdrop:bg-black/50 dark:border-gray-800 dark:bg-gray-dark dark:text-gray-300 dark:backdrop:bg-black/70;
   }
   dialog[open] {
-    @apply flex flex-col;
-    animation: popup 0.12s ease-out;
+    @apply flex;
   }
   dialog .bungkus,
   dialog .t {
@@ -786,19 +791,160 @@
   }
 }
 
-@keyframes popup {
-  from {
+/* Gerak. Kelas .mulai dipasang di <head> dan dilepas app.js, supaya isi halaman hanya muncul berurutan
+   sekali saat dibuka, tidak terulang ketika baris tabel disaring. */
+:root {
+  --naik: 12px;
+  --samping: 64px;
+  --kecil: 0.98;
+  --tekan: 0.97;
+}
+@layer components {
+  :is(.btn, .menu-item, .tab a, .langkah a, .grafik .g, .slipkiri a):active:not(.mati, :disabled) {
+    scale: var(--tekan);
+  }
+
+  dialog,
+  dialog::backdrop {
     opacity: 0;
-    transform: scale(0.98);
+    transition: 0.18s var(--ease-halus) allow-discrete;
+    transition-property: opacity, translate, scale, display, overlay;
+  }
+  dialog {
+    translate: 0 var(--naik);
+    scale: var(--kecil);
+  }
+  dialog.samping {
+    translate: var(--samping) 0;
+    scale: 1;
+  }
+  dialog[open],
+  dialog[open]::backdrop {
+    opacity: 1;
+    transition-duration: 0.26s;
+  }
+  dialog[open] {
+    translate: 0;
+    scale: 1;
+  }
+  @starting-style {
+    dialog[open],
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+    dialog[open] {
+      translate: 0 var(--naik);
+      scale: var(--kecil);
+    }
+    dialog.samping[open] {
+      translate: var(--samping) 0;
+      scale: 1;
+    }
   }
 }
 
+@media screen {
+  .mulai {
+    .muncul,
+    .berurutan > :not(dialog, script, datalist),
+    :is(.empat, .dua) > *,
+    .t tbody tr:nth-child(-n + 10) {
+      animation: muncul 0.34s var(--ease-halus) calc(var(--urut, 0) * 45ms) backwards;
+    }
+    :is(.berurutan > *, .empat > *, .dua > *, .t tbody tr) {
+      &:nth-child(2) { --urut: 1; }
+      &:nth-child(3) { --urut: 2; }
+      &:nth-child(4) { --urut: 3; }
+      &:nth-child(5) { --urut: 4; }
+      &:nth-child(n + 6) { --urut: 5; }
+    }
+    :is(.grafik .g, .btg) i {
+      transform-origin: left;
+      animation: melebar 0.6s var(--ease-halus) 0.15s backwards;
+    }
+    .kolom i {
+      transform-origin: bottom;
+      animation: meninggi 0.6s var(--ease-halus) 0.15s backwards;
+    }
+  }
+  /* Isi popup yang diambil dari server, tulisan menu saat melebar, dan pemberitahuan. */
+  #muatan > *,
+  .menu-gerak #sidebar span {
+    animation: pudar 0.25s ease-out;
+  }
+  #toast {
+    animation: muncul 0.34s var(--ease-halus) 0.2s backwards;
+    transition: 0.25s var(--ease-halus);
+    transition-property: opacity, translate;
+  }
+  #toast.pergi {
+    opacity: 0;
+    translate: 0 var(--naik);
+  }
+}
+@keyframes muncul {
+  from {
+    opacity: 0;
+    translate: 0 var(--naik);
+  }
+}
+@keyframes pudar {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes melebar {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes meninggi {
+  from {
+    scale: 1 0;
+  }
+}
+
+/* Pindah halaman: isi lama memudar, menu dan kepala tetap di tempat. Dinyalakan di kepala-html
+   supaya sudah dikenal sebelum berkas ini selesai dimuat. */
+#sidebar {
+  view-transition-name: menu;
+}
+#kepala {
+  view-transition-name: kepala;
+}
+::view-transition-group(*) {
+  animation-duration: 0.2s;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+::view-transition-old(menu),
+::view-transition-old(kepala) {
+  display: none;
+}
+::view-transition-new(menu),
+::view-transition-new(kepala) {
+  animation: none;
+}
+
+/* Animasi Windows dimatikan: tanpa geser dan membesar, cukup memudar. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  ::before,
-  ::after {
-    animation: none !important;
-    transition: none !important;
+  :root {
+    --naik: 0px;
+    --samping: 0px;
+    --kecil: 1;
+    --tekan: 1;
+  }
+  #sidebar,
+  #isi-halaman {
+    transition: none;
+  }
+  .mulai :is(.g, .btg, .kolom) i {
+    animation-name: pudar !important;
+  }
+  [x-show] {
+    transform: none !important;
   }
 }
 

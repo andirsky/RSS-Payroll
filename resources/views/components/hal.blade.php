@@ -17,7 +17,7 @@
 </head>
 <body data-popup="{{ $errors->any() ? old('_popup') : session('popup') }}">
 <div class="min-h-screen xl:flex" x-data>
-    <div x-show="$store.sidebar.ponsel" x-cloak x-transition.opacity @click="$store.sidebar.tutup()" class="fixed inset-0 z-100 bg-black/50 backdrop-blur-xs xl:hidden dark:bg-black/70"></div>
+    <div x-show="$store.sidebar.ponsel" x-cloak x-transition.opacity @click="$store.sidebar.tutup()" class="fixed inset-0 z-100 bg-black/50 xl:hidden dark:bg-black/70"></div>
 
     <aside id="sidebar" @mouseenter="$store.sidebar.sentuh(true)" @mouseleave="$store.sidebar.sentuh(false)" @keydown.escape.window="$store.sidebar.tutup()"
         class="fixed start-0 top-0 z-50 flex h-dvh w-[90px] flex-col border-e border-gray-200 bg-white px-5 transition-all duration-300 ease-in-out max-xl:invisible max-xl:z-101 max-xl:w-[290px] max-xl:-translate-x-full max-xl:duration-200 dark:border-gray-800 dark:bg-gray-900 [.sidebar-expanded_&]:visible [.sidebar-expanded_&]:w-[290px] [.sidebar-expanded_&]:translate-x-0">
@@ -64,9 +64,9 @@
                     <button type="button" x-ref="akun" class="flex items-center gap-3 text-gray-700 dark:text-gray-400" aria-label="Akun {{ $u->name }}" :aria-expanded="buka" @click="buka = !buka">
                         <span class="grid size-11 place-items-center rounded-lg bg-brand-50 font-semibold text-brand-600 dark:bg-brand-500/15 dark:text-brand-300">{{ mb_substr($u->name, 0, 1) }}</span>
                         <span class="font-medium max-md:hidden">{{ $u->name }}</span>
-                        <x-ikon nama="bawah" class="size-5 text-gray-500 max-md:hidden dark:text-gray-400" />
+                        <x-ikon nama="bawah" class="size-5 text-gray-500 transition-transform max-md:hidden dark:text-gray-400" ::class="buka && 'rotate-180'" />
                     </button>
-                    <div x-show="buka" x-cloak x-transition.opacity.duration.100ms class="absolute end-0 top-full mt-3 w-65 rounded-2xl border border-gray-200 bg-white p-3 shadow-theme-lg dark:border-gray-800 dark:bg-gray-dark">
+                    <div x-show="buka" x-cloak x-transition.origin.top.right.duration.180ms class="absolute end-0 top-full mt-3 w-65 rounded-2xl border border-gray-200 bg-white p-3 shadow-theme-lg dark:border-gray-800 dark:bg-gray-dark">
                         <div class="mb-2 border-b border-gray-200 px-3 pt-1 pb-3 wrap-anywhere dark:border-gray-800"><span class="block font-medium text-gray-700 dark:text-gray-300">{{ $u->name }}</span><span class="mt-0.5 block text-xs text-gray-500 dark:text-gray-400">{{ $u::ROLES[$u->role] }}, {{ $u->email }}</span></div>
                         <form method="post" action="{{ route('keluar') }}">@csrf<button class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 font-medium text-error-600 hover:bg-error-50 dark:text-error-400 dark:hover:bg-error-500/10"><x-ikon nama="Keluar" class="size-5" />Keluar</button></form>
                     </div>
@@ -75,7 +75,7 @@
         </header>
 
         <div class="mx-auto max-w-(--breakpoint-2xl) p-4 md:p-6">
-            <div class="mb-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-4 lg:flex-nowrap">
+            <div class="muncul mb-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-4 lg:flex-nowrap">
                 <div class="min-w-0 max-w-2xl"><h1>{{ $judul }}</h1>@if ($sub)<p class="mute mt-1 mb-0">{{ $sub }}</p>@endif</div>
                 <div class="flex min-w-0 flex-col gap-3 lg:shrink-0 lg:items-end">
                     <nav aria-label="Jejak halaman" class="takcetak flex flex-wrap items-center gap-1.5 text-gray-500 dark:text-gray-400">
@@ -87,7 +87,7 @@
                     @if (isset($aksi) && trim($aksi) !== '')<div class="aksi lg:justify-end">{{ $aksi }}</div>@endif
                 </div>
             </div>
-            <main>{{ $slot }}</main>
+            <main class="berurutan">{{ $slot }}</main>
         </div>
     </div>
 </div>
