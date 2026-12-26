@@ -648,4 +648,17 @@ class AlurTest extends TestCase
         $this->assertSame('Rény Uji (A B)-RSS-00001.pdf', \App\Support\Slip::namaFile($e->fresh()));
         $this->sebagai('operasional')->get("/slip/{$p->id}/semua")->assertForbidden();
     }
+
+    public function test_cadangan_tanpa_mysqldump_berisi_semua_tabel(): void
+    {
+        $this->c->update(['address' => "Jalan O'Hara \\ 1\nLantai 2; \"A\""]);
+        \App\Services\Cadangan::lewatPhp($file = tempnam(sys_get_temp_dir(), 'cadangan'));
+        $sql = file_get_contents($file);
+        unlink($file);
+        foreach (\Illuminate\Support\Facades\DB::select('show tables') as $t) {
+            $this->assertStringContainsString('CREATE TABLE `'.array_values((array) $t)[0].'`', $sql);
+        }
+        $this->assertStringContainsString("'Jalan O\\'Hara \\\\ 1\\nLantai 2; \\\"A\\\"'", $sql);
+        $this->assertStringEndsWith("-- Selesai\n", $sql);
+    }
 }

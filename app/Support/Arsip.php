@@ -14,7 +14,7 @@ class Arsip
 
     public static function rar(): ?string
     {
-        return collect(self::RAR)->first(fn ($f) => @is_file($f));
+        return ! function_exists('proc_open') ? null : collect(self::RAR)->first(fn ($f) => @is_file($f));
     }
 
     /** @param iterable<string, \Closure(): string> $files nama file => pembuat isinya */

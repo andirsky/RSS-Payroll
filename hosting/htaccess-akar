@@ -1,0 +1,10 @@
+# Dipakai bila aplikasi diekstrak langsung di public_html: semua alamat diarahkan ke folder public,
+# sehingga .env, kode, dan berkas karyawan tidak bisa dibuka dari browser.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^\.well-known/ - [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

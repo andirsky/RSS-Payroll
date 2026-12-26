@@ -22,6 +22,10 @@ Tampilan memakai tema TailAdmin. Warna, huruf, dan kelas komponen ada di `resour
 
 Hasil build tidak ikut di git. Setiap kali mengubah tampilan atau menarik perubahan terbaru, jalankan `npm run build`. Saat mengembangkan, `npm run dev` memperbarui halaman otomatis.
 
+## Hosting
+
+Untuk cPanel, jalankan `Buat Paket Hosting.bat`, lalu ikuti [hosting/PANDUAN.md](hosting/PANDUAN.md).
+
 ## Tes
 
 Buat database `payroll_v2_tes`, lalu `vendor/bin/phpunit`. Tes mengosongkan database itu dan menolak berjalan di database lain.
